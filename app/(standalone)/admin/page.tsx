@@ -1940,7 +1940,7 @@ export default function AdminPage() {
 
   return (
     <div
-      className={`min-h-screen text-slate-900 flex flex-col font-sans transition-colors duration-500 relative overflow-hidden ${
+      className={`min-h-screen text-slate-900 flex flex-col font-sans transition-colors duration-500 relative overflow-x-clip ${
         isWomenTheme
           ? "bg-slate-50 selection:bg-rose-500 selection:text-white"
           : "bg-slate-50 selection:bg-rose-500 selection:text-black"
@@ -2025,7 +2025,7 @@ export default function AdminPage() {
             />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h2 className={`text-sm sm:text-base font-black ${isWomenTheme ? "text-rose-700" : "text-rose-600"}`}>
                 {isWomenTheme
                   ? "لوحة إدارة فرع جناح العناية الملكي VIP (صالون وسبا حريمي) 🧖‍♀️✨"
@@ -2056,15 +2056,15 @@ export default function AdminPage() {
         </div>
 
         {/* Top Controls: Branch Switch (Owner/GM Only) or Locked Branch Badge (Managers), Kill Switch, POS, QR, Logout */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
           {/* Branch Control */}
           {isOwnerOrGM ? (
             <select
               value={activeBranchId}
               onChange={(e) => setSelectedBranchId(e.target.value)}
-              className={`py-1.5 px-3 rounded-xl bg-white border text-xs font-black focus:outline-none transition ${
+              className={`py-1.5 px-3 rounded-xl bg-white border text-xs font-black focus:outline-none transition shrink-0 max-w-full ${
                 isNewSkinTheme
-                  ? "border-teal-500/40 text-teal-300 focus:border-teal-400"
+                  ? "border-teal-500/40 text-teal-700 focus:border-teal-400"
                   : isWomenTheme
                   ? "border-rose-500/40 text-rose-700 focus:border-rose-400"
                   : "border-rose-500/40 text-rose-700 focus:border-rose-400"
@@ -2079,16 +2079,16 @@ export default function AdminPage() {
             </select>
           ) : (
             <div
-              className={`py-1.5 px-3 rounded-xl border text-xs font-black flex items-center gap-1.5 shadow-md ${
+              className={`py-1.5 px-3 rounded-xl border text-xs font-black flex items-center gap-1.5 shadow-md shrink-0 ${
                 isNewSkinTheme
-                  ? "bg-teal-500/15 border-teal-500/40 text-teal-300 shadow-teal-950/30"
+                  ? "bg-teal-500/15 border-teal-500/40 text-teal-700 shadow-teal-950/30"
                   : isWomenTheme
                   ? "bg-rose-500/15 border-rose-500/40 text-rose-700 shadow-rose-950/30"
                   : "bg-rose-500/15 border-rose-500/40 text-rose-700 shadow-rose-950/30"
               }`}
               title="فرعك المصرح به حصرياً - غير متاح تبديل الفرع"
             >
-              <Lock className={`w-3.5 h-3.5 ${isNewSkinTheme ? "text-teal-400" : isWomenTheme ? "text-rose-400" : "text-rose-600"}`} />
+              <Lock className={`w-3.5 h-3.5 shrink-0 ${isNewSkinTheme ? "text-teal-600" : isWomenTheme ? "text-rose-500" : "text-rose-600"}`} />
               <span>{branches.find((b) => b.id === activeBranchId)?.name || currentUser?.branch?.name || "فرعك المعتمد"}</span>
               <span className="text-[10px] opacity-75">(فرعك المصرح به 🔒)</span>
             </div>
@@ -2098,10 +2098,10 @@ export default function AdminPage() {
           {currentUser?.role === "owner" && (
             <button
               onClick={handleToggleKillSwitch}
-              className={`py-1.5 px-3 rounded-xl text-xs font-black transition flex items-center gap-1.5 border ${
+              className={`py-1.5 px-3 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 border shrink-0 whitespace-nowrap ${
                 settings?.systemLocked
                   ? "bg-rose-600 text-white border-rose-400 animate-pulse"
-                  : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20"
+                  : "bg-emerald-500/10 text-emerald-700 border-emerald-500/30 hover:bg-emerald-500/20"
               }`}
               title="التحكم الأمني في قفل النظام بالكامل"
             >
@@ -2122,10 +2122,10 @@ export default function AdminPage() {
           {/* POS Shortcut */}
           <Link
             href="/pos"
-            className={`py-1.5 px-3 rounded-xl font-black text-xs transition hidden sm:inline shadow-md ${
+            className={`py-1.5 px-3 rounded-xl font-black text-xs transition inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow-md ${
               isWomenTheme
                 ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-rose-500/20"
-                : "bg-rose-500 hover:bg-rose-400 text-slate-950 shadow-rose-500/20"
+                : "bg-rose-600 hover:bg-rose-500 text-white shadow-rose-500/20"
             }`}
           >
             نقطة البيع POS 💰
@@ -2134,15 +2134,15 @@ export default function AdminPage() {
           {/* Quick Printer Diagnostics Button */}
           <button
             onClick={() => setShowPrinterDiagnosticsModal(true)}
-            className={`py-1.5 px-3 rounded-xl border text-xs font-black transition flex items-center gap-1.5 shadow-md cursor-pointer ${
+            className={`py-1.5 px-3 rounded-xl border text-xs font-black transition inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow-md cursor-pointer ${
               isWomenTheme
-                ? "bg-slate-100 hover:bg-slate-100 text-rose-700 border-rose-500/30"
-                : "bg-slate-100 hover:bg-slate-100 text-rose-700 border-rose-500/30"
+                ? "bg-slate-100 hover:bg-slate-200 text-rose-700 border-rose-500/30"
+                : "bg-slate-100 hover:bg-slate-200 text-rose-700 border-rose-500/30"
             }`}
             title="مركز الفحص الذكي وإدارة طابعات الفواتير والـ POS"
           >
-            <Printer className="w-3.5 h-3.5 text-rose-600" />
-            <span className="hidden sm:inline">فاحص الطابعة 🖨️</span>
+            <Printer className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+            <span>فاحص الطابعة 🖨️</span>
           </button>
 
           {/* Smart Card Link */}
@@ -2150,20 +2150,20 @@ export default function AdminPage() {
             href="/card"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-black flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-black inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap transition"
             title="صفحة الكارت الفخم والـ QR والـ PWA"
           >
-            <QrCode className="w-3.5 h-3.5 text-rose-700" />
-            <span className="hidden md:inline">الكارت الذكي</span>
+            <QrCode className="w-3.5 h-3.5 text-rose-700 shrink-0" />
+            <span>الكارت الذكي</span>
           </a>
 
           {/* Card 2 QR Poster Modal */}
           <button
             onClick={() => setShowQrModal(true)}
-            className={`p-2 rounded-xl transition ${
+            className={`p-2 rounded-xl transition shrink-0 ${
               isWomenTheme
                 ? "bg-slate-100 hover:bg-rose-500/10 text-rose-700"
-                : "bg-slate-100 hover:bg-slate-100 text-rose-700"
+                : "bg-slate-100 hover:bg-slate-200 text-rose-700"
             }`}
             title="طباعة بوستر الـ QR"
           >
@@ -2172,7 +2172,7 @@ export default function AdminPage() {
 
           <button
             onClick={loadAllData}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-100 text-slate-700 transition"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0"
             title="تحديث البيانات"
           >
             <RefreshCw className="w-4 h-4" />
@@ -2180,7 +2180,7 @@ export default function AdminPage() {
 
           <button
             onClick={handleLogout}
-            className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 border border-rose-500/30 transition text-xs font-bold"
+            className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 border border-rose-500/30 transition text-xs font-bold shrink-0"
             title="خروج"
           >
             <LogOut className="w-4 h-4" />
@@ -3570,7 +3570,7 @@ export default function AdminPage() {
                           <span>كشف الحساب والمستحقات التفصيلي 📑</span>
                         </button>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <button
                             onClick={() => {
                               setPayoutSpecialist(spec);
@@ -3650,7 +3650,7 @@ export default function AdminPage() {
                       <span>العودة للبطاقات ✂️</span>
                     </button>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <label className="text-xs font-bold text-slate-500">اختر المتخصص:</label>
                       <select
                         value={selectedLedgerSpecialistId}
@@ -3767,7 +3767,7 @@ export default function AdminPage() {
                             />
                           </div>
                           <div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <h3 className="text-lg font-black text-slate-900">{curSpec.name}</h3>
                               <span className="py-0.5 px-2 rounded-lg bg-rose-500/20 text-rose-700 border border-rose-500/30 text-[10px] font-black">
                                 كرسي #{curSpec.chairNumber}
@@ -4934,7 +4934,7 @@ export default function AdminPage() {
                         </div>
                       )}
                       <div className="flex-1 space-y-2">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <label className="cursor-pointer py-2 px-3.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-700 border border-rose-500/40 text-xs font-bold transition flex items-center gap-1.5">
                             <Upload className="w-3.5 h-3.5" />
                             <span>رفع شعار جديد عبر ImgBB 📷</span>
@@ -5166,7 +5166,7 @@ export default function AdminPage() {
                   {/* 15-Minute Reminder Policy */}
                   <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Bell className="w-4 h-4 text-sky-400" />
                         <span className="font-bold text-slate-900 text-xs">
                           نظام التنبيه التلقائي قبل الموعد الملكي
@@ -6375,7 +6375,7 @@ export default function AdminPage() {
         >
           <div className="relative w-full max-w-md bg-white border border-rose-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Receipt className="w-5 h-5 text-rose-600" />
                 <h3 className="text-sm font-black text-slate-900">تسجيل مصروف / نثريات من الخزينة</h3>
               </div>
@@ -6500,7 +6500,7 @@ export default function AdminPage() {
         >
           <div className="relative w-full max-w-lg my-auto bg-white border border-rose-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3 shrink-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Lock className="w-5 h-5 text-rose-600" />
                 <div>
                   <h3 className="text-sm font-black text-slate-900">إقفال واعتماد وردية الخزينة والتسليم</h3>
