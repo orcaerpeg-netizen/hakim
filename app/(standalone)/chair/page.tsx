@@ -237,8 +237,19 @@ export default function SpecialistChairPage() {
   useEffect(() => {
     if (currentUser) {
       fetchChairData();
-      const interval = setInterval(fetchChairData, 5000);
-      return () => clearInterval(interval);
+      const poll = () => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        fetchChairData();
+      };
+      const onVisibility = () => {
+        if (!document.hidden) fetchChairData();
+      };
+      const interval = setInterval(poll, 10000);
+      document.addEventListener("visibilitychange", onVisibility);
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
     }
   }, [currentUser]);
 

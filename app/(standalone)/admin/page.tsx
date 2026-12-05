@@ -663,8 +663,19 @@ export default function AdminPage() {
   useEffect(() => {
     if (currentUser) {
       loadAllData();
-      const interval = setInterval(loadAllData, 4000);
-      return () => clearInterval(interval);
+      const poll = () => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        loadAllData();
+      };
+      const onVisibility = () => {
+        if (!document.hidden) loadAllData();
+      };
+      const interval = setInterval(poll, 12000);
+      document.addEventListener("visibilitychange", onVisibility);
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
     }
   }, [currentUser, selectedBranchId, activeBranchId]);
 

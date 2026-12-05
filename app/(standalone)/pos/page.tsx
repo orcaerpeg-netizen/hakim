@@ -93,7 +93,8 @@ export default function CashierPosPage() {
   // Generate Crisp QR Code for the receipt
   useEffect(() => {
     if (lastPrintedTicket) {
-      const origin = typeof window !== "undefined" ? window.location.origin : "https://hakim-rho.vercel.app";
+      const defaultOrigin = (process.env.NEXT_PUBLIC_APP_URL || "https://hakim-rho.vercel.app").replace(/\/+$/, "");
+      const origin = typeof window !== "undefined" ? window.location.origin : defaultOrigin;
       const qrData = `${origin}/receipt?ticket=${lastPrintedTicket.ticketNumber || lastPrintedTicket.id}&amount=${lastPrintedTicket.finalAmount}`;
       QRCode.toDataURL(qrData, {
         width: 180,
@@ -656,8 +657,19 @@ export default function CashierPosPage() {
     if (currentUser) {
       fetchStaticData();
       fetchDynamicPosData();
-      const interval = setInterval(fetchDynamicPosData, 7500);
-      return () => clearInterval(interval);
+      const poll = () => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        fetchDynamicPosData();
+      };
+      const onVisibility = () => {
+        if (!document.hidden) fetchDynamicPosData();
+      };
+      const interval = setInterval(poll, 12000);
+      document.addEventListener("visibilitychange", onVisibility);
+      return () => {
+        clearInterval(interval);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
     }
   }, [currentUser, selectedBranchId, activeBranchId]);
 

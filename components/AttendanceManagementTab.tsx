@@ -100,8 +100,19 @@ export default function AttendanceManagementTab({
 
   useEffect(() => {
     fetchAttendance();
-    const interval = setInterval(fetchAttendance, 10000);
-    return () => clearInterval(interval);
+    const poll = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchAttendance();
+    };
+    const onVisibility = () => {
+      if (!document.hidden) fetchAttendance();
+    };
+    const interval = setInterval(poll, 15000);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [dateFilter, branchFilter]);
 
   // Handle Quick Checkout for staff from table

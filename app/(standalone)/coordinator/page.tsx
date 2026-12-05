@@ -327,8 +327,19 @@ export default function CoordinatorControlPage() {
   useEffect(() => {
     if (!currentUser) return;
     fetchAll(false);
-    const timer = setInterval(() => fetchAll(true), 4000);
-    return () => clearInterval(timer);
+    const poll = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchAll(true);
+    };
+    const onVisibility = () => {
+      if (!document.hidden) fetchAll(true);
+    };
+    const timer = setInterval(poll, 12000);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser, selectedBranchId]);
 
@@ -358,8 +369,19 @@ export default function CoordinatorControlPage() {
   useEffect(() => {
     if (routerTab === "CHAT" && activeChatCustomer) {
       fetchChatMessages(activeChatCustomer);
-      const t = setInterval(() => fetchChatMessages(activeChatCustomer), 4000);
-      return () => clearInterval(t);
+      const poll = () => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        fetchChatMessages(activeChatCustomer);
+      };
+      const onVisibility = () => {
+        if (!document.hidden) fetchChatMessages(activeChatCustomer);
+      };
+      const t = setInterval(poll, 8000);
+      document.addEventListener("visibilitychange", onVisibility);
+      return () => {
+        clearInterval(t);
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
     }
   }, [routerTab, activeChatCustomer]);
 

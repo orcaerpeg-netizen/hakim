@@ -34,7 +34,8 @@ type QrTargetMode = "install" | "website" | "maps";
 export default function HakimSmartCardPage() {
   const [settings, setSettings] = useState<any>(null);
   const [branch, setBranch] = useState<any>(null);
-  const [origin, setOrigin] = useState<string>("https://hakim-rho.vercel.app");
+  const defaultOrigin = (process.env.NEXT_PUBLIC_APP_URL || "https://hakim-rho.vercel.app").replace(/\/+$/, "");
+  const [origin, setOrigin] = useState<string>(defaultOrigin);
 
   const [qrMode, setQrMode] = useState<QrTargetMode>("install");
   const [qrWebsiteUrl, setQrWebsiteUrl] = useState<string>("");
@@ -91,8 +92,7 @@ export default function HakimSmartCardPage() {
     branch?.googleMapsUrl || settings?.facebookUrl || "https://share.google/TjgjC0Uu23ByZY5Hz";
 
   useEffect(() => {
-    const base =
-      typeof window !== "undefined" ? window.location.origin : "https://hakim-rho.vercel.app";
+    const base = typeof window !== "undefined" ? window.location.origin : origin;
 
     QRCode.toDataURL(`${base}/?source=hakim_app_install`, {
       width: 520,

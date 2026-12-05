@@ -65,10 +65,19 @@ export default function CustomerChatWidget({
     };
 
     fetchChat();
-    const interval = setInterval(fetchChat, 3000);
+    const poll = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchChat();
+    };
+    const onVisibility = () => {
+      if (!document.hidden) fetchChat();
+    };
+    const interval = setInterval(poll, 8000);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       isMounted = false;
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [activePhone, isOpen]);
 

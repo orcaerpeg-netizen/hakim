@@ -3,10 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  const defaultHost = (process.env.NEXT_PUBLIC_APP_URL || "https://hakim-rho.vercel.app")
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/+$/, "");
   const host =
     req.headers.get("x-forwarded-host") ||
     req.headers.get("host") ||
-    "hakim-rho.vercel.app";
+    defaultHost;
   const proto = req.headers.get("x-forwarded-proto") || "https";
   const cleanOrigin = `${proto}://${host}`.replace(/\/+$/, "");
 
